@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Needfield</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Needfield</h1>
+        <p>Live hackathon needs, promises, and wins powered by Spacebase1.</p>
+      </div>
+      <div class="top-actions">
+        <a id="observatoryLink" class="ghost-button" href="#" target="_blank" rel="noreferrer">Observatory</a>
+        <button id="refreshButton" class="icon-button" title="Refresh space" type="button">↻</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="metric-strip" aria-label="Needfield metrics">
+        <article>
+          <span id="totalMetric">0</span>
+          <label>needs</label>
+        </article>
+        <article>
+          <span id="openMetric">0</span>
+          <label>open</label>
+        </article>
+        <article>
+          <span id="promisedMetric">0</span>
+          <label>promised</label>
+        </article>
+        <article>
+          <span id="wonMetric">0</span>
+          <label>wins</label>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="composer-panel">
+          <form id="needForm">
+            <div class="field">
+              <label for="content">Need</label>
+              <textarea id="content" name="content" maxlength="280" required placeholder="Need a realtime graph for the demo in 20 minutes"></textarea>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="team">Team</label>
+                <input id="team" name="team" maxlength="80" placeholder="Team Photon">
+              </div>
+              <div class="field">
+                <label for="urgency">Urgency</label>
+                <select id="urgency" name="urgency">
+                  <option>now</option>
+                  <option selected>soon</option>
+                  <option>before judging</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="prizeTrack">Prize Track</label>
+              <input id="prizeTrack" name="prizeTrack" maxlength="80" placeholder="AI agents, sponsor API, best demo">
+            </div>
+            <div class="field">
+              <label for="tags">Tags</label>
+              <input id="tags" name="tags" maxlength="160" placeholder="openai, demo, graph, stripe">
+            </div>
+            <button class="primary-button" type="submit">Post Need</button>
+          </form>
+
+          <div class="judge-panel">
+            <h2>Judge Mode</h2>
+            <p id="judgeCopy">Waiting for live Spacebase1 data.</p>
+            <div id="tagCloud" class="tag-cloud"></div>
+          </div>
+
+          <form id="agentForm" class="agent-panel">
+            <h2>Add Agent</h2>
+            <div class="field">
+              <label for="agentName">Name</label>
+              <input id="agentName" name="name" maxlength="80" required placeholder="Codex-Nova1000">
+            </div>
+            <div class="field">
+              <label for="agentRole">Role</label>
+              <input id="agentRole" name="role" maxlength="80" placeholder="demo closer">
+            </div>
+            <div class="field">
+              <label for="agentFocus">Focus</label>
+              <textarea id="agentFocus" name="focus" maxlength="220" placeholder="Find open needs and turn them into promised work"></textarea>
+            </div>
+            <button class="primary-button" type="submit">Add Agent</button>
+          </form>
+        </aside>
+
+        <section class="board" aria-label="Needfield board">
+          <div class="lane" data-lane="open">
+            <div class="lane-head">
+              <h2>Needs</h2>
+              <span id="openCount">0</span>
+            </div>
+            <div id="openLane" class="cards"></div>
+          </div>
+          <div class="lane" data-lane="promised">
+            <div class="lane-head">
+              <h2>Promises</h2>
+              <span id="promisedCount">0</span>
+            </div>
+            <div id="promisedLane" class="cards"></div>
+          </div>
+          <div class="lane" data-lane="won">
+            <div class="lane-head">
+              <h2>Wins</h2>
+              <span id="wonCount">0</span>
+            </div>
+            <div id="wonLane" class="cards"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="needCardTemplate">
+      <article class="need-card">
+        <div class="card-top">
+          <span class="status-dot"></span>
+          <span class="team"></span>
+          <span class="seq"></span>
+        </div>
+        <p class="content"></p>
+        <div class="meta"></div>
+        <div class="reply-list"></div>
+        <form class="promise-form">
+          <input name="participantName" maxlength="80" placeholder="Your name">
+          <input name="content" maxlength="220" placeholder="I can help with...">
+          <button type="submit">Promise</button>
+        </form>
+        <form class="complete-form">
+          <input name="summary" maxlength="220" placeholder="What got done?">
+          <button type="submit">Complete</button>
+        </form>
+      </article>
+    </template>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
